@@ -134,9 +134,12 @@ class CheckoutController extends Controller
             return redirect()->away($session->url);
         } catch (ApiErrorException $exception) {
             $orders->failOrder($checkout['order'], 'failed');
-            Log::error('Unable to create a Stripe Checkout Session.', [
+            Log::channel('stderr')->error('Unable to create a Stripe Checkout Session.', [
                 'order_id' => $checkout['order']->id,
                 'stripe_error' => $exception->getMessage(),
+                'stripe_code' => $exception->getStripeCode(),
+                'http_status' => $exception->getHttpStatus(),
+                'request_id' => $exception->getRequestId(),
             ]);
 
             return back()->withErrors(['payment' => __('Stripe could not start the payment. Please try again.')]);
