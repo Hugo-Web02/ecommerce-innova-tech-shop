@@ -116,7 +116,7 @@ class CheckoutController extends Controller
         try {
             $session = (new StripeClient(config('services.stripe.secret')))->checkout->sessions->create([
                 'mode' => 'payment',
-                'allowed_payment_methods' => ['card'],
+                'allowed_payment_method_types' => ['card'],
                 'customer_email' => $request->user()->email,
                 'client_reference_id' => (string) $checkout['order']->id,
                 'metadata' => ['order_id' => (string) $checkout['order']->id],
